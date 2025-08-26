@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>โปรไฟล์คิตตี้ | กฤติน นุชสูงเนิน</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Sarabun:wght@400;700&display=swap');
+
+        :root {
+            --kitty-pink: #fbcfe8; /* Light pink */
+            --kitty-red: #ef4444; /* Red bow */
+            --kitty-white: #fef08a; /* Soft yellow/white */
+            --kitty-blue: #93c5fd; /* Light blue */
+            --kitty-text-dark: #374151; /* Dark gray */
+            --kitty-bg: #ffe4e6; /* Very light pink background */
+        }
+
+        body {
+            font-family: 'Sarabun', sans-serif;
+            background-color: var(--kitty-bg);
+            color: var(--kitty-text-dark);
+            margin: 0;
+            padding: 0;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            min-height: 100vh;
+        }
+
+        .container {
+            width: 90%;
+            max-width: 800px;
+            background-color: #fff;
+            border-radius: 25px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+            overflow: hidden;
+            border: 4px solid var(--kitty-red);
+            padding: 20px;
+        }
+
+        .navbar {
+            display: flex;
+            justify-content: space-around;
+            background-color: var(--kitty-white);
+            padding: 15px 0;
+            border-radius: 15px;
+            border-bottom: 2px solid var(--kitty-red);
+        }
+
+        .nav-button {
+            background: none;
+            border: none;
+            color: var(--kitty-text-dark);
+            font-family: inherit;
+            font-size: 1rem;
+            cursor: pointer;
+            padding: 10px 15px;
+            transition: all 0.3s ease;
+            position: relative;
+            font-weight: 700;
+        }
+
+        .nav-button::after {
+            content: '';
+            position: absolute;
+            left: 50%;
+            transform: translateX(-50%);
+            bottom: -5px;
+            width: 0;
+            height: 4px;
+            background-color: var(--kitty-red);
+            border-radius: 2px;
+            transition: width 0.3s ease;
+        }
+
+        .nav-button:hover::after,
+        .nav-button.active::after {
+            width: 80%;
+        }
+
+        .page {
+            padding: 40px;
+            text-align: center;
+            animation: fadeIn 0.8s ease-in-out;
+            display: none; /* Initially hide all pages */
+        }
+
+        .page h1, .page h2 {
+            color: var(--kitty-red);
+            font-size: 2.8rem;
+            margin-bottom: 10px;
+        }
+
+        .page p {
+            font-size: 1.2rem;
+            line-height: 1.8;
+            margin-top: 15px;
+        }
+
+        .highlight {
+            color: var(--kitty-red);
+            font-weight: 700;
+        }
+
+        /* Thematic Icons */
+        .icon {
+            font-size: 4rem;
+            color: var(--kitty-red);
+            margin-bottom: 20px;
+            display: inline-block;
+            animation: bounce 1s infinite alternate;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        @keyframes bounce {
+            from { transform: translateY(0); }
+            to { transform: translateY(-10px); }
+        }
+
+        #page_home {
+            display: block; /* Show home page at the start */
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <nav class="navbar">
+        <button class="nav-button active" onclick="showPage('page_home', this)">🏡 หน้าแรก</button>
+        <button class="nav-button" onclick="showPage('page_interests', this)">🛠️ ความสนใจ</button>
+        <button class="nav-button" onclick="showPage('page_education', this)">🎓 การศึกษา</button>
+        <button class="nav-button" onclick="showPage('page_hobbies', this)">📖 งานอดิเรก</button>
+        <button class="nav-button" onclick="showPage('page_contact', this)">💌 ติดต่อ</button>
+    </nav>
+
+    <!-- Page 1: Home -->
+    <div id="page_home" class="page">
+        <span class="icon">🎀</span> <!-- Kitty bow icon -->
+        <h1>สวัสดีครับ!</h1>
+        <p>ผมชื่อ <span class="highlight">กฤติน นุชสูงเนิน</span></p>
+        <p>เพื่อนๆ เรียกผมว่า <span class="highlight">ออโต้</span></p>
+        <p>ยินดีที่ได้รู้จักทุกคนนะครับ!</p>
+    </div>
+
+    <!-- Page 2: Interests -->
+    <div id="page_interests" class="page">
+        <span class="icon">✨</span> <!-- Sparkle icon -->
+        <h2>สิ่งที่สนใจ</h2>
+        <p>ผมชอบและสนุกไปกับการ<span class="highlight">ก่อสร้างและประดิษฐ์สิ่งใหม่ๆ</span></p>
+        <p>เพราะมันคือการสร้างสรรค์สิ่งที่เราจินตนาการขึ้นมาให้กลายเป็นจริงได้ครับ</p>
+    </div>
+
+    <!-- Page 3: Education -->
+    <div id="page_education" class="page">
+        <span class="icon">💖</span> <!-- Heart icon -->
+        <h2>ประวัติการศึกษา</h2>
+        <p>ผมเรียนจบจาก <span class="highlight">โรงเรียนสุรธรรมพิทักษ์</span></p>
+        <p>เป็นสถานที่ที่สอนให้ผมได้เรียนรู้และเติบโตอย่างมีความสุขครับ</p>
+    </div>
+
+    <!-- Page 4: Hobbies -->
+    <div id="page_hobbies" class="page">
+        <span class="icon">🌟</span> <!-- Star icon -->
+        <h2>งานอดิเรก</h2>
+        <p>ในเวลาว่าง ผมชอบใช้เวลาไปกับ<span class="highlight">การอ่านหนังสือ</span></p>
+        <p>เหมือนกับการได้เดินทางไปยังโลกใหม่ๆ ผ่านตัวอักษรครับ</p>
+    </div>
+
+    <!-- Page 5: Contact -->
+    <div id="page_contact" class="page">
+        <span class="icon">🎀</span> <!-- Kitty bow icon -->
+        <h2>มาเป็นเพื่อนกันเถอะ!</h2>
+        <p>หากอยากพูดคุยหรือแลกเปลี่ยนความรู้</p>
+        <p>ทักทายมาได้ตลอดเลยนะครับ</p>
+        <p class="highlight">ยินดีต้อนรับทุกคนครับ</p>
+    </div>
+
+</div>
+
+<script>
+    // JavaScript to handle page display
+    function showPage(pageId, button) {
+        // Hide all pages
+        const pages = document.querySelectorAll('.page');
+        pages.forEach(page => {
+            page.style.display = 'none';
+        });
+
+        // Remove 'active' class from all buttons
+        const buttons = document.querySelectorAll('.nav-button');
+        buttons.forEach(btn => {
+            btn.classList.remove('active');
+        });
+
+        // Show the selected page
+        document.getElementById(pageId).style.display = 'block';
+
+        // Add 'active' class to the clicked button
+        if (button) {
+            button.classList.add('active');
+        }
+    }
+</script>
+
+</body>
+</html>
